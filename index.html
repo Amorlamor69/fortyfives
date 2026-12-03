@@ -329,14 +329,67 @@ body.in-venue .actions{background:rgba(0,0,0,.45)}
   .trivia .opts{grid-template-columns:minmax(0,1fr)}
   body.in-venue .table{margin:6px 8px;box-shadow:0 0 0 7px var(--trim),0 0 0 9px rgba(0,0,0,.5),0 20px 40px -20px rgba(0,0,0,.9)}
 }
+
+/* ---------- intro & quick tour ---------- */
+body.intro-open{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--lounge);background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,214,160,.13),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 110%,rgba(29,69,73,.55),transparent 70%);color:var(--chalk);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.intro .skip{position:absolute;top:max(14px, env(safe-area-inset-top, 0px));right:max(16px, env(safe-area-inset-right, 0px))}
+.ititle{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:560px}
+.ititle .sign .neon{font-size:clamp(54px,13vw,96px)}
+.ititle .sign svg{display:none}
+.ititle .tag{letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-size:13px;color:var(--chalk-soft)}
+.ifan{position:relative;height:150px;width:240px;max-width:100%}
+.ifan .card{position:absolute;left:50%;bottom:0;--w:84px;transform-origin:50% 120%;animation:fanin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fanin{from{transform:translateX(-50%) translateY(60px) rotate(0deg);opacity:0}}
+.iquip{font:400 21px/1.3 var(--f-hand);color:var(--paper);max-width:30ch}
+.iquip::before{content:'“'}.iquip::after{content:'”'}
+.ibtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ichk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--chalk-soft)}
+.ichk input{width:18px;height:18px;accent-color:var(--gold)}
+.itour{width:min(640px,100%);background:var(--paper);color:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);display:flex;flex-direction:column;touch-action:pan-y}
+.istage{background:radial-gradient(ellipse at 50% 35%,var(--felt-hi),var(--felt) 60%,var(--felt-deep));color:var(--chalk);min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 14px;position:relative}
+.istage .card{animation:dealin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dealin{from{transform:translateY(-26px) rotate(-6deg);opacity:0}}
+.istage .rowc{display:flex;gap:8px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.istage .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--chalk-soft);text-align:center;margin-top:6px}
+.istage .gt{font:700 26px/1 var(--f-display);color:var(--gold);align-self:center;padding:0 2px}
+.istage .cap{font-size:14px;color:var(--chalk-soft);text-align:center}
+.istage .chips{gap:6px}
+.istage .chip{font-size:13px;padding:4px 10px}
+.istage .plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:520px}
+.istage .pl{display:flex;flex-direction:column;align-items:center;gap:6px;animation:dealin .4s both}
+.istage .say{background:var(--paper);color:var(--ink);font:400 16px/1.2 var(--f-hand);padding:5px 10px;border-radius:10px}
+.istage .say.win{box-shadow:0 0 0 3px var(--gold)}
+.mpad{background:var(--paper);color:var(--ink);border-radius:4px;padding:10px 14px;font-family:var(--f-hand);display:grid;grid-template-columns:repeat(2,minmax(84px,auto));gap:2px 26px;font-variant-numeric:tabular-nums;animation:dealin .45s both}
+.mpad b{font-family:var(--f-display);font-size:15px;border-bottom:2px solid var(--ink)}
+.mpad span{font-size:20px}.mpad .old{text-decoration:line-through;color:var(--ink-soft)}.mpad .set{color:var(--bad)}
+.mpad .gr{font:700 11px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--good)}
+.ibody{padding:18px 22px 8px;display:flex;flex-direction:column;gap:8px}
+.ibody .eyebrow{color:var(--ink-soft)}
+.ibody h2{font-size:clamp(24px,5vw,30px)}
+.ibody p{max-width:60ch;font-size:16px}
+.ibody .q{font:400 18px/1.3 var(--f-hand);color:var(--red)}
+.inav{display:flex;align-items:center;gap:10px;padding:12px 22px 18px;flex-wrap:wrap}
+.inav .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px var(--paper-edge)}
+.idots{display:flex;gap:6px;flex:1;justify-content:center}
+.idots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--paper-edge);cursor:pointer}
+.idots button.on{background:var(--red);width:22px;border-radius:5px}
+.ictas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 22px 6px}
+.ictas .btn{width:100%}
+.ictas .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px var(--paper-edge)}
+@media (max-width: 520px){
+  .istage{min-height:180px;padding:14px 10px}
+  .istage .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ibody{padding:14px 16px 6px}.inav{padding:10px 16px 14px}.ictas{padding:4px 16px 6px;grid-template-columns:minmax(0,1fr)}
+  .ifan{height:120px}.ifan .card{--w:68px}
+}
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-
-
 <div id="app" aria-live="polite"></div>
 <div id="layer"></div>
 
@@ -1752,6 +1805,7 @@ function homeView(){
       <div class="eyebrow">The card game of the Merrimack Valley</div>
       <h1>Forty-<span>Fives</span></h1>
       <p>Bid, take the kitty, draw, and play your fives right. The 5 of trump beats everything, the Jack is next, and the Ace of Hearts is always a trump. First side to 120 wins.</p>
+      <div class="row" style="margin-top:14px"><button class="btn ghost small" data-act="intro" data-i="0">Take the quick tour</button></div>
     </div>
     <div class="fan" aria-hidden="true">${fan}</div>
   </div>
@@ -1961,6 +2015,115 @@ function padView(){
   return `<aside class="pad" aria-label="Score pad"><h3>Score pad</h3><div class="padcols ${nt >= 4 ? 'many' : ''}" style="${cols}">${cells}</div>
     <div class="padnote">Game to ${g.settings.target}. ${g.settings.target - 30} or more is on the green. Crossed-out numbers are old totals; ✗ marks a set.</div></aside>`;
 }
+
+
+/* ================= INTRO & QUICK TOUR ================= */
+const ic = (c, o) => cardHTML(c, Object.assign({style:`--w:${(o && o.w) || 56}px;animation-delay:${(o && o.d) || 0}ms`}, o || {}));
+const TOUR = [
+  {title:'Five cards, five tricks', eyebrow:'The basics',
+   text:'Everyone gets 5 cards, so every hand has 5 tricks. Each trick is worth 5 points, and the highest trump played is worth 5 more: 30 points a hand. First side to 120 wins.',
+   quip:"Five cahds, five tricks. Even my brother-in-law can count that high.",
+   stage:() => `<div class="rowc">${['5S','JS','AH','KD','2C'].map((c, i) => ic(c, {d:i * 90, trump:['5S','JS','AH'].includes(c)})).join('')}</div>
+     <div class="chips"><span class="chip">5 tricks × 5</span><span class="chip">+ 5 for top trump</span><span class="chip gold">= 30 a hand</span></div>`},
+  {title:'The big three', eyebrow:'Card ranks',
+   text:'Trump changes every hand. Whatever suit is trump, its 5 is the best card in the deck, its Jack is second, and the Ace of Hearts is third. The Ace of Hearts is always a trump.',
+   quip:"The five of trump. Remember it. Tattoo it on ya hand if ya have to.",
+   stage:() => `<div class="rowc">${[['5S','1st'],['JS','2nd'],['AH','3rd']].map((x, i) => `<div>${ic(x[0], {w:68, d:i * 140, trump:true})}<div class="lab">${x[1]}</div></div>`).join('')}</div>
+     <div class="cap">Spades are trump in this example</div>`},
+  {title:'High in red, low in black', eyebrow:'Card ranks',
+   text:'After the big three come the Ace, King and Queen. Below those, red cards run high (the 10 beats the 2) and black cards run low (the 2 beats the 10). Outside trump, the King is boss.',
+   quip:"High in red, low in black. Say it in the showah till it sticks.",
+   stage:() => `<div class="rowc"><div>${ic('10D', {d:0})}<div class="lab">beats</div></div><span class="gt">›</span><div>${ic('2D', {d:90})}<div class="lab">red</div></div>
+     <span style="width:22px"></span><div>${ic('2C', {d:200})}<div class="lab">beats</div></div><span class="gt">›</span><div>${ic('10C', {d:290})}<div class="lab">black</div></div></div>`},
+  {title:'Bidding', eyebrow:'The deal',
+   text:'Each player bids once, from 15 to 30, or passes. Every bid has to top the last one; nobody can match it. If everyone passes, the dealer is bagged and has to bid. The winner names trump.',
+   quip:"And nobody matches a bid. This ain't a church raffle.",
+   stage:() => `<div class="plates">${[['Rita','Pass',''],['Normand','20',''],['Pauline','25','win'],['You · dealer','Pass','']].map((x, i) => `<div class="pl" style="animation-delay:${i * 160}ms"><span class="say ${x[2]}">${x[1]}</span><span class="plate"><span class="nm">${x[0]}</span></span></div>`).join('')}</div>
+     <div class="cap">Pauline takes it at 25 and names trump</div>`},
+  {title:'The kitty and the draw', eyebrow:'Fixing your hand',
+   text:'The bidder picks up the 3-card kitty, then throws away any of it plus up to 4 of their own cards. Then everyone else can throw away up to 4 and get new ones. Keep your trumps; toss the rest.',
+   quip:"Toss the junk. Nobody wants ya three of clubs.",
+   stage:() => `<div class="rowc"><div style="display:flex">${[0,1,2].map(i => `<div class="card back" style="--w:44px;animation-delay:${i * 80}ms;${i ? 'margin-left:-14px' : ''}"></div>`).join('')}</div><span class="gt">+</span>
+     ${['5H','AH','9H','3C','JD'].map((c, i) => ic(c, {w:50, d:300 + i * 80, sel:['3C','JD'].includes(c), trump:['5H','AH','9H'].includes(c)})).join('')}</div>
+     <div class="cap" style="margin-top:14px">Hearts are trump: keep them, toss the 3♣ and J♦</div>`},
+  {title:'Playing the tricks', eyebrow:'The play',
+   text:'The bidder leads. If trump is led and you have one, you must play a trump, except that the big three can be held back when a lower trump is led. That’s called reneging, and it’s legal. Otherwise, play anything.',
+   quip:"Hangin' onto ya five when a little trump's led? Perfectly legal. Wicked smaht, even.",
+   stage:() => `<div class="rowc"><div>${ic('6S', {w:58, trump:true})}<div class="lab">Led</div></div><span style="width:18px"></span>
+     ${['5S','KH','2D'].map((c, i) => ic(c, {w:58, d:250 + i * 90, trump:c === '5S', win:true})).join('')}</div>
+     <div class="cap">Your 5♠ outranks the 6♠, so you may play any of these</div>`},
+  {title:'Scoring', eyebrow:'Keeping score',
+   text:'Make your bid and you score everything you took. Fall short and you are set: the bid comes off your score. The other side always scores what it took. At 90 or more you are on the green, one good hand from winning.',
+   quip:"Get set and the whole bah hears about it.",
+   stage:() => `<div class="mpad"><b>Us</b><b>Them</b><span class="old">35</span><span class="old">40</span><span class="old">60</span><span class="old set">15 ✗</span><span>95<br><span class="gr">On the green</span></span><span>25</span></div>
+     <div class="cap">Them bid 25, fell short, and went set: 40 − 25 = 15</div>`},
+  {title:'Pick your game', eyebrow:'Ways to play', last:true,
+   text:'Play Solo with a computer partner, go Head-to-Head, play Partners or Cutthroat with up to 5, or start Night Out: win your way through ten classic Merrimack Valley bars.',
+   quip:"Go on. Ya ready. Probably.",
+   stage:() => `${signHTML(VENUES[0], 'on')}<div class="chips"><span class="chip">Solo</span><span class="chip">Head-to-Head</span><span class="chip">Partners</span><span class="chip">Cutthroat</span><span class="chip gold">Night Out</span></div>`}
+];
+function introHTML(){
+  const st = S.intro;
+  if (st.step < 0){
+    const fan = ['5H','JH','AH'].map((c, i) => cardHTML(c, {style:`transform:translateX(-50%) rotate(${(i - 1) * 14}deg) translateY(${Math.abs(i - 1) * 8}px);animation-delay:${600 + i * 160}ms`})).join('');
+    return `<div class="intro" role="dialog" aria-modal="true" aria-label="Welcome to Forty-Fives">
+      <button class="btn ghost small skip" data-act="introskip">Skip</button>
+      <div class="ititle">
+        <div class="tag">The card game of the Merrimack Valley</div>
+        ${signHTML({name:'Forty-Fives', neon:'#ff5a4e', motif:'star'}, 'on')}
+        <div class="ifan" aria-hidden="true">${fan}</div>
+        <p class="iquip">Pull up a chair, kid. Ever played 45s?</p>
+        <div class="ibtns"><button class="btn" data-act="introgo" data-i="0" id="intro-first">Show me how</button><button class="btn ghost" data-act="introskip">I know how to play</button></div>
+        <label class="ichk"><input type="checkbox" id="introoff" data-bind="introoff" ${prefs.introOff ? 'checked' : ''}> Don't show this when the game opens</label>
+      </div></div>`;
+  }
+  const T = TOUR[st.step], n = TOUR.length;
+  const dots = TOUR.map((_, i) => `<button class="${i === st.step ? 'on' : ''}" data-act="introgo" data-i="${i}" aria-label="Step ${i + 1}: ${esc(TOUR[i].title)}"></button>`).join('');
+  const ctas = T.last ? `<div class="ictas"><button class="btn paperbtn" data-act="introdone" data-then="solo">Play Solo now</button><button class="btn paperbtn" data-act="introdone" data-then="night">Start Night Out</button>
+      <button class="btn ghost" data-act="introdone" data-then="learn">Full lessons &amp; drills</button><button class="btn ghost" data-act="introdone" data-then="home">Take me to the menu</button></div>` : '';
+  return `<div class="intro" role="dialog" aria-modal="true" aria-label="Quick tour">
+    <button class="btn ghost small skip" data-act="introskip">Skip tour</button>
+    <div class="itour" id="itour">
+      <div class="istage" aria-hidden="true">${T.stage()}</div>
+      <div class="ibody"><div class="eyebrow">${st.step + 1} of ${n} · ${T.eyebrow}</div><h2>${T.title}</h2><p>${T.text}</p><p class="q">“${esc(T.quip)}”</p></div>
+      ${ctas}
+      <div class="inav"><button class="btn ghost small" data-act="introgo" data-i="${st.step - 1}">Back</button><div class="idots">${dots}</div>
+        ${T.last ? '' : `<button class="btn paperbtn" data-act="introgo" data-i="${st.step + 1}" id="intro-next">Next</button>`}</div>
+    </div></div>`;
+}
+function paintIntro(){
+  let el = document.getElementById('introlayer');
+  if (!el){ el = document.createElement('div'); el.id = 'introlayer'; document.body.appendChild(el); }
+  el.innerHTML = S.intro ? introHTML() : '';
+  document.body.classList.toggle('intro-open', !!S.intro);
+  if (S.intro){ const f = document.getElementById(S.intro.step < 0 ? 'intro-first' : 'intro-next') || el.querySelector('.ictas .btn'); if (f) f.focus({preventScroll:true}); }
+}
+function openIntro(step){ S.intro = {step: step == null ? -1 : step}; paintIntro(); }
+function introGo(i){
+  if (i < -1) i = -1; if (i >= TOUR.length) i = TOUR.length - 1;
+  if (!S.intro || i === S.intro.step) return;
+  const fwd = i > S.intro.step;
+  S.intro.step = i; paintIntro();
+  if (fwd) Sound.deal(i === 0 ? 5 : 2); else Sound.card();
+}
+function closeIntro(then){
+  S.intro = null; paintIntro();
+  if (then === 'solo') openSetup('solo');
+  else if (then === 'night'){ const next = VENUES.findIndex(v => !tour.beaten[v.id]); startTour(next < 0 ? 0 : next); }
+  else if (then === 'learn'){ S.screen = 'learn'; S.lesson = 0; S.drill = null; render(); }
+  else render();
+}
+document.addEventListener('keydown', e => {
+  if (!S.intro) return;
+  if (e.key === 'Escape'){ e.preventDefault(); closeIntro(); }
+  else if (e.key === 'ArrowRight' && S.intro.step < TOUR.length - 1){ e.preventDefault(); introGo(S.intro.step + 1); }
+  else if (e.key === 'ArrowLeft' && S.intro.step >= 0){ e.preventDefault(); introGo(S.intro.step - 1); }
+});
+(function(){ let x0 = null, y0 = 0;
+  document.addEventListener('pointerdown', e => { if (S.intro && S.intro.step >= 0 && e.target.closest('#itour') && !e.target.closest('button')){ x0 = e.clientX; y0 = e.clientY; } }, {passive:true});
+  document.addEventListener('pointerup', e => { if (x0 == null || !S.intro) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) introGo(S.intro.step + (dx < 0 ? 1 : -1)); }, {passive:true});
+})();
 
 /* ---------- overlays ---------- */
 function layerView(){
@@ -2212,6 +2375,7 @@ function rulesView(){
       ${chk('thirtyForSixty', '30 for 60', 'A made bid of 30 scores 60.')}
       ${chk('mustBidOut', 'Must bid to go out', 'A side can only reach the winning score on its own bid.')}
       <div class="row"><button class="btn ghost" data-act="ruledefaults">Restore Merrimack Valley defaults</button></div>
+      <label class="check"><input type="checkbox" id="pintro" data-bind="introon" ${prefs.introOff ? '' : 'checked'}><span><b>Show the intro when the game opens</b><br><span class="soft">The welcome screen and quick tour. You can always skip it.</span></span></label>
       <h3 style="margin-top:6px">Table talk &amp; sound</h3>
       <label class="check"><input type="checkbox" id="ptalk" data-bind="talkcheck" ${prefs.talk ? 'checked' : ''}><span><b>Table talk</b><br><span class="soft">The regulars run their mouths and the peanut gallery chimes in.</span></span></label>
       <label class="check"><input type="checkbox" id="psound" data-bind="prefcheck" data-k="sound" ${prefs.sound ? 'checked' : ''}><span><b>Game sounds</b><br><span class="soft">Shuffling, cards hitting the felt, knocks for a pass, and more.</span></span></label>
@@ -2247,6 +2411,10 @@ document.addEventListener('click', e => {
     case 'book': { const v = S.viewer; S.booked[v] = true; narrate('bookedYou', {name: S.g.names[v]});
       const o = S.g.teams.map((t, i) => i).filter(i => !S.cfg.seats[i].human && S.g.teams[i] !== S.g.teams[v]); if (o.length) say(o[Math.floor(Math.random() * o.length)], 'bookedGroan'); render(); break; }
     case 'sndpanel': toggleSndPanel(); break;
+    case 'intro': openIntro(el.dataset.i != null ? +el.dataset.i : -1); break;
+    case 'introgo': introGo(+el.dataset.i); break;
+    case 'introskip': closeIntro(); break;
+    case 'introdone': closeIntro(el.dataset.then); break;
     case 'reveal': S.handoff = null; advance(); break;
     case 'next': S.hint = null; S.handQ = null; act({type:'next'}); break;
     case 'bid': act(el.dataset.type === 'bid' ? {type:'bid', value:+el.dataset.value} : {type:el.dataset.type}); break;
@@ -2293,6 +2461,8 @@ document.addEventListener('change', e => {
     ['sp-amb','pamb'].forEach(id => { const c = document.getElementById(id); if (c) c.checked = prefs.ambience; });
     if (el.dataset.k === 'sound' && prefs.sound) Sound.bid(20); }
   else if (b === 'ambvolume'){ prefs.ambVolume = +el.value; savePrefs(); Sound.configure(prefs); }
+  else if (b === 'introoff'){ prefs.introOff = el.checked; savePrefs(); ['introoff','pintro'].forEach(id => { const c = document.getElementById(id); if (c) c.checked = id === 'pintro' ? !prefs.introOff : prefs.introOff; }); }
+  else if (b === 'introon'){ prefs.introOff = !el.checked; savePrefs(); }
   else if (b === 'talkcheck'){ prefs.talk = el.checked; savePrefs(); }
   else if (b === 'volume'){ prefs.volume = +el.value; savePrefs(); Sound.configure(prefs); Sound.bid(20); }
 });
@@ -2303,6 +2473,7 @@ document.addEventListener('input', e => {
 });
 
 render();
+if (!prefs.introOff) openIntro(-1);
 })();
 </script>
 
