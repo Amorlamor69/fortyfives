@@ -73,6 +73,8 @@ p{margin:0}
 .paper .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px var(--paper-edge)}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--chalk-soft)}
 .paper .eyebrow{color:var(--ink-soft)}
+.mtag{text-transform:none;letter-spacing:.04em;font-size:15px}
+.mtag b{color:var(--gold);letter-spacing:.08em}
 
 /* ---------- home ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:18px 6px}
@@ -1398,7 +1400,7 @@ const TALK = {
   bid: ["{bid}. Don't look at me like that.", "{bid}, and I mean it.", "I'll go {bid}.", "{bid}. Wicked confident, I am.", "{bid}. Who's gonna stop me?", "Ayuh, {bid}.", "{bid}. Read 'em and weep, guy."],
   bid30: ["Thirty. Go big or go home to Dracut.", "Thirty! I'm feelin' it tonight.", "Thirty. Nobody touch my drink.", "Thirty. Shoot the moon, baby."],
   hold: ["I'll hold it.", "Mine. I'm holdin'.", "Hold. Dealer's privilege, pal."],
-  baggedSelf: ["Bagged again. Figures.", "Oh, sure, bag the dealer. Real nice.", "Bagged! Every single time with you people.", "Fifteen, I guess. Thanks for nothin'."],
+  baggedSelf: ["Bagged again. Figures.", "Oh, sure, bag the dealer. Real nice.", "Bagged! Every single time with you people.", "Fifteen, I guess. Thanks for nothin'.", "Bagged? Mingya, every time."],
   baggedYou: ["Everybody passed. You're bagged, kid. Fifteen's yours whether ya like it or not.", "They bagged ya. Hope ya got somethin' in there.", "Bagged! Classic. Make it work."],
   bidReact: ["{bid}? Livin' dangerously.", "Oh, look at Mister Big Shot.", "{bid}, huh? We'll see about that.", "Somebody's feelin' lucky.", "{bid}? Wicked bold."],
   passReact: ["Smaht move.", "Chicken.", "Yeah, I'd pass too with that face."],
@@ -1406,16 +1408,16 @@ const TALK = {
   trumpYou: ["{suit} it is. No pressure.", "{suit}, huh? Bold.", "{suit}. The whole bar's watchin'."],
   booked: ["I'm booked. Might as well fold 'em up.", "Booked, guy. Sorry, not sorry.", "All trump heah. You're done.", "Booked. Just sayin', as a courtesy."],
   bookedYou: ["{name}'s booked! Somebody get the othah guys a tissue.", "{name} says they're booked. Courteous AND dangerous."],
-  bookedGroan: ["Oh, come on.", "Booked? Get outta heah.", "Figures."],
+  bookedGroan: ["Oh, come on.", "Booked? Get outta heah.", "Figures.", "Booked? Mingya."],
   bigCard: ["{card}. Thank you very much.", "Bang. {card}.", "Nobody beats the {card}, kid.", "{card}, baby. Wicked pissah."],
-  groan: ["Oh, you've gotta be kiddin' me.", "Where'd you get that?", "Lucky. Wicked lucky.", "Unbelievable."],
+  groan: ["Oh, you've gotta be kiddin' me.", "Where'd you get that?", "Lucky. Wicked lucky.", "Unbelievable.", "Oh, mingya."],
   trickSelf: ["Mine.", "I'll take that.", "That one's comin' home with me.", "Thank you."],
   madeSelf: ["Made it. Never in doubt.", "Told ya. Pay up.", "And that's how it's done in the Valley.", "Easy. Like takin' candy from a townie."],
-  setSelf: ["Ah, jeez.", "Set. Unbelievable.", "I got robbed. Robbed!", "Don't say it. Don't you say it."],
+  setSelf: ["Ah, jeez.", "Set. Unbelievable.", "I got robbed. Robbed!", "Don't say it. Don't you say it.", "Mingya! Set again."],
   setRib: ["Sit down, ya got set!", "Set! Somebody call the Eagle-Tribune.", "Ooh. That's gonna leave a mahk.", "Back to the minors with ya."],
   madeYou: ["Ya made it. Not bad for a townie.", "Made it! Wicked good.", "Bid made. Act like you've been there before."],
   made30You: ["Thirty, and ya made it! Somebody call the Lowell Sun."],
-  setYou: ["Ya got set. Rough night, kid.", "Set! Ya gotta know when to fold 'em.", "Set. Pull up a stool and think about what you did."],
+  setYou: ["Ya got set. Rough night, kid.", "Set! Ya gotta know when to fold 'em.", "Set. Pull up a stool and think about what you did.", "Mingya, kid. They set ya."],
   greenThem: ["We're on the green, folks.", "On the green. One more hand and I'm buyin' a round.", "Green light, baby."],
   greenYou: ["You're on the green. One good hand and it's ovah.", "On the green! Don't blow it now."],
   winThem: ["Rack 'em up. Who's next?", "Ballgame. Better luck next time, guy.", "That's game. I'll take my winnings in Dunkin' gift cahds."],
@@ -1802,7 +1804,7 @@ function homeView(){
   return `
   <div class="hero">
     <div>
-      <div class="eyebrow">The card game of the Merrimack Valley</div>
+      <div class="eyebrow"><span class="mtag"><b>THE</b> Card Game of Mingya Valley</span></div>
       <h1>Forty-<span>Fives</span></h1>
       <p>Bid, take the kitty, draw, and play your fives right. The 5 of trump beats everything, the Jack is next, and the Ace of Hearts is always a trump. First side to 120 wins.</p>
       <div class="row" style="margin-top:14px"><button class="btn ghost small" data-act="intro" data-i="0">Take the quick tour</button></div>
@@ -2069,7 +2071,7 @@ function introHTML(){
     return `<div class="intro" role="dialog" aria-modal="true" aria-label="Welcome to Forty-Fives">
       <button class="btn ghost small skip" data-act="introskip">Skip</button>
       <div class="ititle">
-        <div class="tag">The card game of the Merrimack Valley</div>
+        <div class="tag"><span class="mtag"><b>THE</b> Card Game of Mingya Valley</span></div>
         ${signHTML({name:'Forty-Fives', neon:'#ff5a4e', motif:'star'}, 'on')}
         <div class="ifan" aria-hidden="true">${fan}</div>
         <p class="iquip">Pull up a chair, kid. Ever played 45s?</p>
